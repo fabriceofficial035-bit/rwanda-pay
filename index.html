@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#103d91">
+  <meta name="description" content="Chance Rwanda Pay - a simulated digital wallet demonstration.">
+  <title>Chance Rwanda Pay</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Chance Rwanda Pay home">
+        <span class="brand-mark">CR</span>
+        <span><strong>CHANCE RWANDA PAY</strong><small>Digital wallet demo</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="demo-pill">DEMO</span>
+        <button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button>
+        <button class="avatar" data-go="profile" aria-label="Open profile">C</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="home-page" aria-labelledby="welcome-title">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR WALLET</p><h1 id="welcome-title">Welcome, Chance</h1><p class="muted">Here is your wallet overview.</p></div>
+          <span class="status-dot">Demo account</span>
+        </div>
+
+        <article class="balance-card">
+          <div class="balance-top"><span>Available demo balance</span><span class="card-chip">CRP</span></div>
+          <div class="balance-amount" id="balance">10,000 <small>RWF</small></div>
+          <div class="balance-bottom"><span>ACCOUNT HOLDER</span><strong>CHANCE</strong><span class="wallet-id">WALLET •••• 2026</span></div>
+        </article>
+
+        <div class="section-heading"><h2>Quick actions</h2><span class="muted">Choose an action</span></div>
+        <div class="action-grid">
+          <button class="action-tile" data-go="deposit"><span class="action-icon blue">＋</span><strong>Add money</strong><small>Demo deposit</small></button>
+          <button class="action-tile" data-go="send"><span class="action-icon purple">↗</span><strong>Send</strong><small>Demo transfer</small></button>
+          <button class="action-tile" data-go="receive"><span class="action-icon green">↓</span><strong>Receive</strong><small>Payment request</small></button>
+          <button class="action-tile" data-go="history"><span class="action-icon orange">↻</span><strong>Activity</strong><small>Transactions</small></button>
+        </div>
+
+        <div class="section-heading"><h2>Recent activity</h2><button class="text-button" data-go="history">See all</button></div>
+        <div class="panel" id="recentList"><div class="empty-state">No transactions yet. Try a demo deposit.</div></div>
+        <p class="notice">This is a demonstration wallet. No real money is stored, sent, or received.</p>
+      </section>
+
+      <section class="page" id="deposit-page">
+        <div class="page-heading"><p class="eyebrow">ADD FUNDS</p><h1>Add money</h1><p class="muted">Create a simulated deposit to test your wallet.</p></div>
+        <div class="panel form-panel">
+          <label for="depositAmount">Amount (RWF)</label>
+          <input id="depositAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 5000">
+          <label for="depositMethod">Demo payment method</label>
+          <select id="depositMethod"><option>Mobile Money (simulation)</option><option>Bank card (simulation)</option><option>Bank transfer (simulation)</option></select>
+          <button class="primary-button full" id="depositSubmit">Add demo money</button>
+          <p class="form-message" id="depositMessage" role="status"></p>
+        </div>
+        <p class="notice">No MTN MoMo, Airtel Money, bank, or card connection is active.</p>
+      </section>
+
+      <section class="page" id="send-page">
+        <div class="page-heading"><p class="eyebrow">TRANSFER</p><h1>Send money</h1><p class="muted">Record a simulated transfer from your demo wallet.</p></div>
+        <div class="panel form-panel">
+          <label for="recipient">Recipient name or demo ID</label>
+          <input id="recipient" type="text" maxlength="50" placeholder="e.g. Alex / DEMO-001">
+          <label for="sendAmount">Amount (RWF)</label>
+          <input id="sendAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 2000">
+          <label for="sendMethod">Demo transfer route</label>
+          <select id="sendMethod"><option>Chance Rwanda Pay wallet (simulation)</option><option>Mobile Money (simulation)</option><option>Bank account (simulation)</option></select>
+          <button class="primary-button full" id="sendSubmit">Send demo money</button>
+          <p class="form-message" id="sendMessage" role="status"></p>
+        </div>
+        <p class="notice">The recipient will not receive real funds. This only changes your local demo balance.</p>
+      </section>
+
+      <section class="page" id="receive-page">
+        <div class="page-heading"><p class="eyebrow">GET PAID</p><h1>Receive money</h1><p class="muted">Create a demo payment request.</p></div>
+        <div class="panel form-panel">
+          <label for="requestAmount">Requested amount (RWF)</label>
+          <input id="requestAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 3000">
+          <label for="requestNote">Payment note</label>
+          <input id="requestNote" type="text" maxlength="60" placeholder="e.g. Lunch payment">
+          <button class="primary-button full" id="requestSubmit">Create demo request</button>
+          <p class="form-message" id="receiveMessage" role="status"></p>
+        </div>
+        <div class="panel request-card" id="requestResult" hidden></div>
+        <p class="notice">A request does not add money to your balance. No payment is collected.</p>
+      </section>
+
+      <section class="page" id="history-page">
+        <div class="page-heading"><p class="eyebrow">YOUR RECORDS</p><h1>Activity</h1><p class="muted">Deposits and transfers recorded on this device.</p></div>
+        <div class="panel" id="historyList"><div class="empty-state">No transactions yet.</div></div>
+        <button class="secondary-button full" id="exportBtn">Export demo history (CSV)</button>
+      </section>
+
+      <section class="page" id="profile-page">
+        <div class="page-heading"><p class="eyebrow">ACCOUNT</p><h1>Profile</h1><p class="muted">Your Chance Rwanda Pay demo profile.</p></div>
+        <div class="panel profile-card">
+          <div class="profile-avatar">C</div><h2>Chance</h2><p class="muted">Demo wallet owner</p>
+          <div class="profile-line"><span>Wallet ID</span><strong>CRP-DEMO-2026</strong></div>
+          <div class="profile-line"><span>Currency</span><strong>Rwandan franc (RWF)</strong></div>
+          <div class="profile-line"><span>Payment connections</span><strong>Not connected</strong></div>
+        </div>
+        <div class="panel settings-panel">
+          <h2>Demo settings</h2>
+          <p class="muted">Reset your local test balance and transaction history.</p>
+          <button class="danger-button full" id="resetBtn">Reset demo wallet</button>
+        </div>
+        <p class="notice">Never enter real bank details, PINs, passwords, or card numbers in this prototype.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-go="send"><span>↗</span><small>Send</small></button>
+      <button class="nav-item" data-go="receive"><span>↓</span><small>Receive</small></button>
+      <button class="nav-item" data-go="history"><span>▤</span><small>Activity</small></button>
+      <button class="nav-item" data-go="profile"><span>○</span><small>Profile</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
