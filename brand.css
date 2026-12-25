@@ -1,0 +1,34 @@
+/* Add this file after style.css in index.html. */
+body {
+  background: #061a55 url("rwanda-pay-wallpaper.png") center / cover fixed no-repeat;
+}
+.app-shell {
+  background: rgba(247, 250, 255, .96);
+  backdrop-filter: blur(2px);
+}
+.topbar {
+  background: linear-gradient(110deg, #082d82 0%, #0758c8 72%, #0a3a99 100%);
+  color: white;
+  border-bottom: 2px solid #ffcf18;
+}
+.brand { color: white; }
+.brand small { color: #dce9ff; }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 14px;
+  color: #073cba; font-size: 0;
+  background: #ffcf18;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.22), 0 4px 15px #00194d66;
+  position: relative;
+}
+.brand-mark::before {
+  content: "R"; font-size: 32px; line-height: 1;
+  font-weight: 950; font-family: Georgia, serif;
+  text-shadow: 1px 2px 0 #fff4a0;
+}
+.balance-card {
+  background: linear-gradient(120deg, #071d60, #0757c9 72%, #1689ee);
+  border: 1px solid #ffcf18;
+}
+.primary-button { background: linear-gradient(110deg, #0757c9, #087ff0); }
+.bottom-nav { border-top: 2px solid #ffcf18; }
+.nav-item.active { color: #0757c9; background: #fff5cc; }
